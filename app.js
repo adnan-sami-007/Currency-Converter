@@ -92,12 +92,7 @@ async function getAmount() {
     let from = fromInfo.innerText.toLowerCase();
     let to = toInfo.innerText.toLowerCase();
 
-
-console.log("RAW DATA:", data);
-console.log("FROM:", from);
-console.log("TO:", to);
-console.log("data[from]:", data[from]);
-console.log("data[from][to]:", data[from] ? data[from][to] : "from does NOT exist");
+    console.log(data[from][to]);
 
 
 
@@ -105,8 +100,12 @@ console.log("data[from][to]:", data[from] ? data[from][to] : "from does NOT exis
     fromNum.innerText = inpBox.value;
     fromCun.innerText = fromInfo.innerText;
 
-    toNum.innerText = (inpBox.value);
+    let oupValue = (inpBox.value) * data[from][to];
+
+    toNum.innerText = Number(oupValue.toFixed(2));
     toCun.innerText = toInfo.innerText;
+
+    inpBox.value = '';
 }
 
 
